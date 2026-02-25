@@ -1,0 +1,451 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   App.css — Editorial Notebook Aesthetic
+   Fonts: "DM Serif Display" (display) + "DM Sans" (body)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+/* ── Reset & Tokens ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:        #f7f3ec;
+  --parchment:    #ede7d9;
+  --warm-white:   #fefcf8;
+  --ink:          #1c1a17;
+  --ink-mid:      #4a4540;
+  --ink-light:    #8c857a;
+  --rust:         #c0533a;
+  --rust-light:   #e8d0c9;
+  --sage:         #5b7a5e;
+  --sage-light:   #d0ddd1;
+  --gold:         #b8954a;
+  --border:       #ddd5c8;
+
+  --radius-sm:    6px;
+  --radius-md:    12px;
+  --radius-lg:    20px;
+  --radius-pill:  100px;
+
+  --shadow-card:  0 8px 40px rgba(28, 26, 23, 0.12), 0 2px 8px rgba(28, 26, 23, 0.06);
+  --shadow-hover: 0 12px 48px rgba(28, 26, 23, 0.16);
+
+  --transition:   0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+html, body, #root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 400;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Layout Shell ───────────────────────────────────────────────────────────── */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+/* Textured background */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184, 149, 74, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 80% 90%, rgba(192, 83, 58, 0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.card-header {
+  padding: 2rem 2rem 1.5rem;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--parchment);
+  position: relative;
+}
+
+.card-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 2rem;
+  right: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.header-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.5rem;
+}
+
+.app-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-top: 0.4rem;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* Progress bar */
+.progress-bar-wrap {
+  margin-top: 1rem;
+  height: 3px;
+  background: var(--parchment);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+  border-radius: var(--radius-pill);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Filter Tabs ────────────────────────────────────────────────────────────── */
+.filter-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0.75rem 2rem 0;
+  background: var(--warm-white);
+}
+
+.filter-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0.9rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+  margin-bottom: -1px;
+}
+
+.filter-tab:hover { color: var(--ink-mid); }
+
+.filter-tab.active {
+  color: var(--rust);
+  border-bottom-color: var(--rust);
+}
+
+/* ── Task Section ───────────────────────────────────────────────────────────── */
+.task-section {
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--parchment);
+  min-height: 180px;
+}
+
+/* ── Task List ──────────────────────────────────────────────────────────────── */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ── Task Item ──────────────────────────────────────────────────────────────── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--warm-white);
+  border: 1px solid var(--parchment);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--transition), border-color var(--transition), opacity var(--transition), transform var(--transition);
+  animation: slideIn 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-item:hover {
+  box-shadow: 0 2px 12px rgba(28, 26, 23, 0.08);
+  border-color: var(--border);
+}
+
+.task-item.completed {
+  background: var(--parchment);
+  border-color: transparent;
+}
+
+.task-item.exiting {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* ── Check Button ───────────────────────────────────────────────────────────── */
+.check-btn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--warm-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  color: white;
+}
+
+.check-btn svg { width: 13px; height: 13px; }
+
+.check-btn:hover:not(:disabled) {
+  border-color: var(--sage);
+  transform: scale(1.05);
+}
+
+.check-btn.checked {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.check-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* ── Task Text ──────────────────────────────────────────────────────────────── */
+.task-text {
+  flex: 1;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+  transition: color var(--transition);
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--ink-light);
+}
+
+/* ── Task Date ──────────────────────────────────────────────────────────────── */
+.task-date {
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  font-weight: 300;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* ── Delete Button ──────────────────────────────────────────────────────────── */
+.delete-btn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--ink-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  opacity: 0;
+}
+
+.delete-btn svg { width: 15px; height: 15px; }
+
+.task-item:hover .delete-btn { opacity: 1; }
+
+.delete-btn:hover:not(:disabled) {
+  background: var(--rust-light);
+  color: var(--rust);
+  transform: scale(1.05);
+}
+
+.delete-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* ── Input Area ─────────────────────────────────────────────────────────────── */
+.input-area {
+  padding: 1.25rem 2rem 1.75rem;
+  border-top: 1px solid var(--parchment);
+  background: var(--warm-white);
+}
+
+.input-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--parchment);
+  border-radius: var(--radius-md);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.task-input::placeholder { color: var(--ink-light); font-weight: 300; }
+
+.task-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 149, 74, 0.12);
+}
+
+.task-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.add-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--ink);
+  color: var(--cream);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.add-btn svg { width: 18px; height: 18px; }
+
+.add-btn:hover:not(:disabled) {
+  background: var(--rust);
+  transform: scale(1.04);
+}
+
+.add-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.input-hint {
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  margin-top: 0.5rem;
+  letter-spacing: 0.02em;
+  font-weight: 300;
+}
+
+/* ── States ─────────────────────────────────────────────────────────────────── */
+.empty-state,
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  color: var(--ink-light);
+}
+
+.empty-icon {
+  font-size: 1.5rem;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.empty-state p,
+.loading-state span {
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ── Spinner ────────────────────────────────────────────────────────────────── */
+.spinner {
+  animation: spin 0.9s linear infinite;
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-state .spinner { width: 22px; height: 22px; margin-bottom: 0.25rem; }
+
+/* ── Error Banner ───────────────────────────────────────────────────────────── */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 2rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--rust-light);
+  border: 1px solid var(--rust);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  color: var(--rust);
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--rust);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0.2rem;
+  flex-shrink: 0;
+}
+
+.error-banner button:hover { opacity: 0.7; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .card { border-radius: var(--radius-md); }
+  .card-header, .task-section, .input-area { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .filter-tabs { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .error-banner { margin-left: 1.25rem; margin-right: 1.25rem; }
+  .app-title { font-size: 2rem; }
+}
